@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { ExternalLink, Calendar, ChevronRight } from 'lucide-react';
+import { ExternalLink, Calendar, ChevronRight, FileText } from 'lucide-react';
 import { Icons } from './Icons';
 import { SectionHeading } from './SectionHeading';
 import { projects } from '../data/content';
 
-const CATEGORIES = ['All', 'Web Application', 'Data Visualization & Finance', 'Computational Biology & ML', 'Quantitative Finance', 'NLP & Public Policy'];
+const CATEGORIES = ['All', 'AI & Web Apps', 'Product & Strategy', 'Data & Quant', 'Bio & Research'];
 
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -25,7 +25,7 @@ export const Projects: React.FC = () => {
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap gap-1.5 self-start md:self-auto">
-          {CATEGORIES.slice(0, 4).map((cat) => (
+          {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
@@ -113,16 +113,56 @@ export const Projects: React.FC = () => {
               </ul>
             </div>
 
-            {/* Tech Tags */}
-            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#262626]/70">
-              {project.tech.map((t, tIdx) => (
-                <span
-                  key={tIdx}
-                  className="text-[11px] px-2.5 py-0.5 rounded-md bg-[#171717] text-[#737373] border border-[#262626] group-hover:border-[#3a3a3a] transition-colors"
-                >
-                  {t}
-                </span>
-              ))}
+            {/* Action Links + Tech Tags */}
+            <div className="pt-3 border-t border-[#262626]/70 space-y-3">
+              {(project.liveUrl || project.githubUrl || project.reportUrl) && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200 font-medium transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-[#171717] border border-[#262626] text-[#fafafa] hover:border-blue-500/50 hover:text-blue-300 font-medium transition-colors"
+                    >
+                      <Icons.Github className="w-3.5 h-3.5" />
+                      <span>{project.githubUrl.includes('/blob/') ? 'View Case Study' : 'GitHub Repo'}</span>
+                    </a>
+                  )}
+                  {project.reportUrl && (
+                    <a
+                      href={project.reportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-300 hover:bg-blue-500/20 font-medium transition-colors"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>{project.reportLabel || 'View Deck / PDF'}</span>
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-1.5">
+                {project.tech.map((t, tIdx) => (
+                  <span
+                    key={tIdx}
+                    className="text-[11px] px-2.5 py-0.5 rounded-md bg-[#171717] text-[#737373] border border-[#262626] group-hover:border-[#3a3a3a] transition-colors"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         ))}

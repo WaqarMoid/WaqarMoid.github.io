@@ -25,8 +25,8 @@ export const App: React.FC = () => {
       <main className="relative z-10">
         <Hero />
         <MetricsBar />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <About />
         <Contact />

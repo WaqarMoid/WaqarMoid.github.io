@@ -29,9 +29,9 @@ export const ProfileCard: React.FC = () => {
         {/* Portrait Image Container */}
         <div className="relative aspect-square w-full rounded-xl overflow-hidden border border-[#262626] bg-[#171717] mb-3 group">
           <img
-            src="/avatar.png"
+            src="/avatar.jpg"
             alt={personalInfo.name}
-            className="w-full h-full object-cover object-center filter grayscale contrast-[1.05] group-hover:grayscale-0 transition-all duration-700 ease-out"
+            className="w-full h-full object-cover object-top transition-all duration-700 ease-out"
             onError={(e) => {
               // Fallback to stylized avatar if image missing
               const target = e.target as HTMLElement;

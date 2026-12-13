@@ -36,11 +36,10 @@ export const Hero: React.FC = () => {
 
           {/* Main Title in Economica Font */}
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#fafafa] font-heading leading-[1.05]">
-            Working across{' '}
+            Hi, I am{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">
-              AI, data,
-            </span>{' '}
-            and biological sciences.
+              Waqar Moid
+            </span>
           </h1>
 
           {/* Subtext in Raleway */}
